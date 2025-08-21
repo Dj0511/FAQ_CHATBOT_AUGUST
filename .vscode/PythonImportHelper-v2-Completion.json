@@ -1,0 +1,281 @@
+[
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "random",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "random",
+        "description": "random",
+        "detail": "random",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "load_faqs",
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "isExtraImport": true,
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "get_faq_answer",
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "isExtraImport": true,
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "PromptTemplate",
+        "importPath": "langchain.prompts",
+        "description": "langchain.prompts",
+        "isExtraImport": true,
+        "detail": "langchain.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "ChatGoogleGenerativeAI",
+        "importPath": "langchain_google_genai",
+        "description": "langchain_google_genai",
+        "isExtraImport": true,
+        "detail": "langchain_google_genai",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "detect_intent",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def detect_intent(text: str) -> str:\n    t = (text or \"\").strip().lower()\n    if not t:\n        return \"fallback\"\n    for g in GREETING_WORDS:\n        if t == g or t.startswith(g + \" \") or (g in {\"good morning\", \"good evening\", \"good afternoon\"} and g in t):\n            return \"greeting\"\n    if any(p in t for p in SMALL_TALK_PATTERNS):\n        return \"small_talk\"\n    if any(w in t for w in FAQ_HINT_WORDS) or any(t.startswith(qw + \" \") or t.split(\" \")[0] == qw for qw in QUESTION_WORDS):",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "route_query",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def route_query(user_text: str, faqs: List[Dict[str, str]]) -> str:\n    intent = detect_intent(user_text)\n    if intent == \"greeting\":\n        return random.choice(GREET_RESPONSES)\n    elif intent == \"small_talk\":\n        return random.choice(SMALL_TALK_RESPONSES)\n    elif intent == \"faq_query\":\n        return get_faq_answer(user_text, faqs)\n    else:\n        return random.choice(FALLBACK_RESPONSES)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "APP_NAME",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "APP_NAME = \"PopTalk\"\nINTENTS = [\"greeting\", \"faq_query\", \"small_talk\", \"fallback\"]\nGREETING_WORDS = {\n    \"hi\", \"hello\", \"hey\", \"hiya\", \"yo\", \"hola\", \"namaste\", \"good morning\", \"good evening\", \"good afternoon\"\n}\nSMALL_TALK_PATTERNS = [\n    \"how are you\", \"how r u\", \"what's up\", \"whats up\", \"tell me a joke\", \"joke\", \"bored\", \"sing a song\",\n]\nFAQ_HINT_WORDS = {\n    \"poptalk\", \"account\", \"password\", \"login\", \"signup\", \"delete\", \"privacy\", \"story\", \"stories\", \"post\",",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "INTENTS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "INTENTS = [\"greeting\", \"faq_query\", \"small_talk\", \"fallback\"]\nGREETING_WORDS = {\n    \"hi\", \"hello\", \"hey\", \"hiya\", \"yo\", \"hola\", \"namaste\", \"good morning\", \"good evening\", \"good afternoon\"\n}\nSMALL_TALK_PATTERNS = [\n    \"how are you\", \"how r u\", \"what's up\", \"whats up\", \"tell me a joke\", \"joke\", \"bored\", \"sing a song\",\n]\nFAQ_HINT_WORDS = {\n    \"poptalk\", \"account\", \"password\", \"login\", \"signup\", \"delete\", \"privacy\", \"story\", \"stories\", \"post\",\n    \"report\", \"spam\", \"username\", \"settings\", \"profile\", \"feed\", \"notifications\", \"email\", \"reset\", ",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "GREETING_WORDS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "GREETING_WORDS = {\n    \"hi\", \"hello\", \"hey\", \"hiya\", \"yo\", \"hola\", \"namaste\", \"good morning\", \"good evening\", \"good afternoon\"\n}\nSMALL_TALK_PATTERNS = [\n    \"how are you\", \"how r u\", \"what's up\", \"whats up\", \"tell me a joke\", \"joke\", \"bored\", \"sing a song\",\n]\nFAQ_HINT_WORDS = {\n    \"poptalk\", \"account\", \"password\", \"login\", \"signup\", \"delete\", \"privacy\", \"story\", \"stories\", \"post\",\n    \"report\", \"spam\", \"username\", \"settings\", \"profile\", \"feed\", \"notifications\", \"email\", \"reset\", \n    \"inappropriate\", \"content\", \"live\", \"stream\", \"worldwide\", \"available\", \"country\"",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "SMALL_TALK_PATTERNS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "SMALL_TALK_PATTERNS = [\n    \"how are you\", \"how r u\", \"what's up\", \"whats up\", \"tell me a joke\", \"joke\", \"bored\", \"sing a song\",\n]\nFAQ_HINT_WORDS = {\n    \"poptalk\", \"account\", \"password\", \"login\", \"signup\", \"delete\", \"privacy\", \"story\", \"stories\", \"post\",\n    \"report\", \"spam\", \"username\", \"settings\", \"profile\", \"feed\", \"notifications\", \"email\", \"reset\", \n    \"inappropriate\", \"content\", \"live\", \"stream\", \"worldwide\", \"available\", \"country\"\n}\nQUESTION_WORDS = {\"how\", \"what\", \"when\", \"where\", \"why\", \"can\", \"does\", \"do\", \"is\", \"are\"}\ndef detect_intent(text: str) -> str:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "FAQ_HINT_WORDS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "FAQ_HINT_WORDS = {\n    \"poptalk\", \"account\", \"password\", \"login\", \"signup\", \"delete\", \"privacy\", \"story\", \"stories\", \"post\",\n    \"report\", \"spam\", \"username\", \"settings\", \"profile\", \"feed\", \"notifications\", \"email\", \"reset\", \n    \"inappropriate\", \"content\", \"live\", \"stream\", \"worldwide\", \"available\", \"country\"\n}\nQUESTION_WORDS = {\"how\", \"what\", \"when\", \"where\", \"why\", \"can\", \"does\", \"do\", \"is\", \"are\"}\ndef detect_intent(text: str) -> str:\n    t = (text or \"\").strip().lower()\n    if not t:\n        return \"fallback\"",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "QUESTION_WORDS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "QUESTION_WORDS = {\"how\", \"what\", \"when\", \"where\", \"why\", \"can\", \"does\", \"do\", \"is\", \"are\"}\ndef detect_intent(text: str) -> str:\n    t = (text or \"\").strip().lower()\n    if not t:\n        return \"fallback\"\n    for g in GREETING_WORDS:\n        if t == g or t.startswith(g + \" \") or (g in {\"good morning\", \"good evening\", \"good afternoon\"} and g in t):\n            return \"greeting\"\n    if any(p in t for p in SMALL_TALK_PATTERNS):\n        return \"small_talk\"",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "GREET_RESPONSES",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "GREET_RESPONSES = [\n    f\"Hey there! I'm the {APP_NAME} FAQ bot. Ask me anything about {APP_NAME}.\",\n    f\"Hello! Need help with {APP_NAME}? I'm here to answer FAQs.\",\n]\nSMALL_TALK_RESPONSES = [\n    \"I'm just lines of code, but I'm feeling helpful!\",\n    \"Why did the computer show up at work late? It had a hard drive!\",\n    \"I'm great—running at the speed of thought.\",\n]\nFALLBACK_RESPONSES = [",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "SMALL_TALK_RESPONSES",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "SMALL_TALK_RESPONSES = [\n    \"I'm just lines of code, but I'm feeling helpful!\",\n    \"Why did the computer show up at work late? It had a hard drive!\",\n    \"I'm great—running at the speed of thought.\",\n]\nFALLBACK_RESPONSES = [\n    \"Hmm, I'm not sure about that. Try asking about account, stories, privacy, or password.\",\n    \"I don't know that yet. You can ask me how to reset password, delete account, or report abuse.\",\n]\ndef route_query(user_text: str, faqs: List[Dict[str, str]]) -> str:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "FALLBACK_RESPONSES",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "FALLBACK_RESPONSES = [\n    \"Hmm, I'm not sure about that. Try asking about account, stories, privacy, or password.\",\n    \"I don't know that yet. You can ask me how to reset password, delete account, or report abuse.\",\n]\ndef route_query(user_text: str, faqs: List[Dict[str, str]]) -> str:\n    intent = detect_intent(user_text)\n    if intent == \"greeting\":\n        return random.choice(GREET_RESPONSES)\n    elif intent == \"small_talk\":\n        return random.choice(SMALL_TALK_RESPONSES)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "faqs",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "faqs = load_faqs()\nif \"chat\" not in st.session_state:\n    st.session_state.chat: List[Dict[str, str]] = []\nfor msg in st.session_state.chat:\n    with st.chat_message(msg[\"role\"]):\n        st.markdown(msg[\"content\"])\nuser_input = st.chat_input(placeholder=f\"Ask me about {APP_NAME}… e.g., 'How do I reset my password?' or say 'hi'\")\nif user_input:\n    st.session_state.chat.append({\"role\": \"user\", \"content\": user_input})\n    with st.chat_message(\"user\"):",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "user_input",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "user_input = st.chat_input(placeholder=f\"Ask me about {APP_NAME}… e.g., 'How do I reset my password?' or say 'hi'\")\nif user_input:\n    st.session_state.chat.append({\"role\": \"user\", \"content\": user_input})\n    with st.chat_message(\"user\"):\n        st.markdown(user_input)\n    bot_reply = route_query(user_input, faqs)\n    st.session_state.chat.append({\"role\": \"assistant\", \"content\": bot_reply})\n    with st.chat_message(\"assistant\"):\n        st.markdown(bot_reply)\nst.divider()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "load_faqs",
+        "kind": 2,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "def load_faqs(path: str = FAQ_FILE) -> List[Dict[str, str]]:\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\nllm = ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0.3)\nFAQ_PROMPT = PromptTemplate(\n    input_variables=[\"app_name\", \"user_question\", \"faq_data\"],\n    template=(\n        \"You are a helpful assistant for {app_name}. Here are the FAQ questions and answers:\\n\"\n        \"{faq_data}\\n\\n\"\n        \"User asked: {user_question}\\n\\n\"",
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "get_faq_answer",
+        "kind": 2,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "def get_faq_answer(user_q: str, faqs: List[Dict[str, str]]) -> str:\n    \"\"\"\n    Let LLM read the entire JSON FAQ data and generate the best response\n    \"\"\"\n    faq_data_str = \"\\n\".join([f\"Q: {faq['question']}\\nA: {faq['answer']}\\n\" for faq in faqs])\n    prompt = FAQ_PROMPT.format(\n        app_name=APP_NAME,\n        user_question=user_q,\n        faq_data=faq_data_str\n    )",
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "APP_NAME",
+        "kind": 5,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "APP_NAME = \"PopTalk\"\nFAQ_FILE = \"popTalk_faq.json\"\n# Load FAQs\ndef load_faqs(path: str = FAQ_FILE) -> List[Dict[str, str]]:\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\nllm = ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0.3)\nFAQ_PROMPT = PromptTemplate(\n    input_variables=[\"app_name\", \"user_question\", \"faq_data\"],\n    template=(",
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "FAQ_FILE",
+        "kind": 5,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "FAQ_FILE = \"popTalk_faq.json\"\n# Load FAQs\ndef load_faqs(path: str = FAQ_FILE) -> List[Dict[str, str]]:\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\nllm = ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0.3)\nFAQ_PROMPT = PromptTemplate(\n    input_variables=[\"app_name\", \"user_question\", \"faq_data\"],\n    template=(\n        \"You are a helpful assistant for {app_name}. Here are the FAQ questions and answers:\\n\"",
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "llm",
+        "kind": 5,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "llm = ChatGoogleGenerativeAI(model=\"gemini-2.5-flash\", temperature=0.3)\nFAQ_PROMPT = PromptTemplate(\n    input_variables=[\"app_name\", \"user_question\", \"faq_data\"],\n    template=(\n        \"You are a helpful assistant for {app_name}. Here are the FAQ questions and answers:\\n\"\n        \"{faq_data}\\n\\n\"\n        \"User asked: {user_question}\\n\\n\"\n        \"Provide a concise, friendly answer based on the FAQ data above. \"\n        \"Start with a confirmation like 'Yes' or 'Absolutely' when appropriate. \"\n        \"Keep your response under 2 sentences and very crisp. \"",
+        "detail": "faq_llm",
+        "documentation": {}
+    },
+    {
+        "label": "FAQ_PROMPT",
+        "kind": 5,
+        "importPath": "faq_llm",
+        "description": "faq_llm",
+        "peekOfCode": "FAQ_PROMPT = PromptTemplate(\n    input_variables=[\"app_name\", \"user_question\", \"faq_data\"],\n    template=(\n        \"You are a helpful assistant for {app_name}. Here are the FAQ questions and answers:\\n\"\n        \"{faq_data}\\n\\n\"\n        \"User asked: {user_question}\\n\\n\"\n        \"Provide a concise, friendly answer based on the FAQ data above. \"\n        \"Start with a confirmation like 'Yes' or 'Absolutely' when appropriate. \"\n        \"Keep your response under 2 sentences and very crisp. \"\n        \"If the question doesn't match any FAQ, just say 'I don't know.'\"",
+        "detail": "faq_llm",
+        "documentation": {}
+    }
+]
